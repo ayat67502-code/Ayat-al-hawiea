@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="الهاوية | منصة معرفية متخصصة في تأثير الشاشات على الطفولة">
+<title>الهاوية | الشاشات والطفل</title>
+<style>
+:root{
+  --bg:#121214;
+  --panel:rgba(80,20,20,.4);
+  --panel2:rgba(40,12,12,.7);
+  --line:rgba(160,50,50,.22);
+  --line2:rgba(160,50,50,.35);
+  --ink:#F0F0F2;
+  --mute:#B0B0B8;
+  --red:#9B2C2C;
+  --red2:#B33A3A;
+  --accent:#D97706;
+  --h:"Alexandria","Segoe UI",Tahoma,sans-serif;
+  --b:"Noto Naskh Arabic","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.8 var(--h);
+  background-image:
+    radial-gradient(600px 380px at 90% -40px,rgba(155,44,44,.22),transparent 70%),
+    radial-gradient(450px 300px at 0% 80%,rgba(217,119,6,.1),transparent 70%),
+    linear-gradient(var(--line) 1px,transparent 1px);
+  background-size:auto,auto,100% 160px;
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(18,18,20,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.mast{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;gap:12px;flex-wrap:wrap;
+}
+.logo{
+  height:50px;
+  width:auto;
+  border-radius:8px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  transition:.25s;
+}
+.logo:hover{transform:scale(1.04)}
+nav.main{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{
+  padding:10px 14px;border-radius:999px;
+  font-size:14.5px;font-weight:600;color:var(--mute);
+  border:1px solid transparent;white-space:nowrap;
+  min-height:44px;display:inline-flex;align-items:center;
+  transition:.2s;
+}
+nav.main a:hover,nav.main a.active{
+  color:var(--ink);background:var(--panel);border-color:var(--line2);
+}
+
+.ticker{border-bottom:1px solid var(--line);background:rgba(30,10,10,.4);font-size:14px}
+.ticker .wrap{display:flex;align-items:center;gap:12px;padding:8px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:#fff}
+.tk{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tk-inner{display:flex;gap:40px;width:max-content;animation:scroll 50s linear infinite}
+.tk-inner:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(50%)}}
+.tk a{color:var(--ink);white-space:nowrap}
+.tk a:hover{color:var(--accent)}
+
+.hero{position:relative;padding:36px 0 28px;overflow:hidden}
+.ghost{
+  position:absolute;top:6px;left:0;right:0;text-align:center;
+  font-weight:900;font-size:clamp(60px,14vw,180px);
+  color:transparent;-webkit-text-stroke:1px rgba(160,50,50,.15);
+  pointer-events:none;user-select:none;line-height:1;
+}
+.hgrid{position:relative;display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(26px,4.8vw,40px);line-height:1.4;font-weight:800;margin:8px 0 12px}
+.dek{font-family:var(--b);font-size:17px;line-height:1.9;color:#C8C8D0}
+.monitor{
+  border-radius:16px;padding:8px;
+  background:linear-gradient(160deg,rgba(217,119,6,.18),rgba(155,44,44,.12));
+  border:1px solid var(--line2);
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.4);
+  position:relative;
+}
+.monitor img{width:100%;border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.node{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--accent)}
+
+.sec{padding:40px 0;border-top:1px solid var(--line)}
+.sh{margin-bottom:20px}
+.sh h2{font-size:clamp(22px,3.8vw,28px);font-weight:800;display:flex;align-items:center;gap:10px}
+.sh h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;transition:.25s;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .in{padding:16px 18px}
+.card h3{font-size:17px;font-weight:700;line-height:1.5;margin:4px 0 6px}
+.card p{font-family:var(--b);color:var(--mute);font-size:15.5px;line-height:1.85}
+.tag{color:var(--accent);font-size:12.5px;font-weight:700}
+.meta{font-size:12.5px;color:var(--mute);margin-top:8px}
+
+.split{display:grid;grid-template-columns:1fr;gap:20px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{margin-bottom:12px;font-size:17px}
+.mr{list-style:none;counter-reset:item}
+.mr li{counter-increment:item;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.mr li:first-child{border-top:0}
+.mr li::before{content:counter(item);font-weight:800;font-size:18px;color:var(--accent)}
+.mr a:hover{color:var(--accent)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 18px;border-radius:999px;
+  background:var(--red);color:#fff;font-weight:600;font-size:14.5px;
+  margin-top:10px;min-height:44px;transition:.2s;
+}
+.btn:hover{background:var(--red2)}
+
+.top-btn{
+  position:fixed;bottom:18px;left:14px;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--red);color:#fff;border:none;
+  font-size:20px;cursor:pointer;
+  opacity:0;visibility:hidden;transition:.3s;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+  z-index:90;
+}
+.top-btn.show{opacity:1;visibility:visible}
+
+footer{border-top:1px solid var(--line);padding:28px 0 22px;color:var(--mute);font-size:14px;text-align:center}
+footer img{height:40px;margin:0 auto 8px;border-radius:6px}
+
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hgrid{grid-template-columns:1.15fr .85fr}
+  .logo{height:54px}
+}
+@media(min-width:1024px){
+  .wrap{padding:0 24px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 300px}
+  .mast{flex-wrap:nowrap}
+  nav.main{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap mast">
+    <a href="#home"><img class="logo" src="logo.png" alt="الهاوية"></a>
+    <nav class="main">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#screens">الطفل والشاشات</a>
+      <a href="#research">أبحاث ودراسات</a>
+      <a href="#family">الأسرة والمجتمع</a>
+      <a href="#stories">قصص وتحقيقات</a>
+      <a href="#resources">مصادر وأدوات</a>
+      <a href="#about">من نحن</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="wrap">
+    <span class="pill"><i></i>وعي</span>
+    <div class="tk">
+      <div class="tk-inner">
+        <a href="#screens">كيف تؤثر الشاشات على نوم الطفل وانتباهه؟</a>
+        <a href="#research">دراسة حديثة: العلاقة بين وقت الشاشة وتأخر النطق</a>
+        <a href="#family">دليل عملي لاتفاقية وقت الشاشة داخل الأسرة</a>
+        <a href="#stories">تحقيق: التنمر الإلكتروني في المدارس</a>
+        <a href="#resources">نماذج جاهزة واتفاقيات قابلة للطباعة</a>
+        <a href="#screens">بدائل عملية تقلل الاعتماد على الشاشات</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="ghost">الهاوية</div>
+      <div class="hgrid">
+        <div>
+          <span class="pill" style="background:transparent;border:1px solid var(--line2);color:var(--accent)">الهاوية الرقمية</span>
+          <h1><a href="#screens">كيف تحولت الشاشات إلى هاوية تبتلع طفولة أبنائنا؟</a></h1>
+          <p class="dek">منصة معرفية تساعد الأسر على فهم تأثير الشاشات واتخاذ قرارات واعية تحمي نمو أطفالهم النفسي والاجتماعي والتعليمي.</p>
+        </div>
+        <div class="monitor">
+          <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=1200&auto=format&fit=crop" alt="طفل والشاشة">
+          <span class="node" style="top:12px;right:12px"></span>
+          <span class="node" style="bottom:12px;left:12px"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="wrap">
+      <div class="sh"><h2>الطفل والشاشات</h2></div>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">نفسي وسلوكي</span>
+            <h3>التأثيرات النفسية والسلوكية</h3>
+            <p>كيف تؤثر الشاشات على المزاج، القلق، والسلوك الاجتماعي لدى الأطفال.</p>
+            <div class="meta">5 دقائق</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">نوم وانتباه</span>
+            <h3>النوم والانتباه</h3>
+            <p>العلاقة بين وقت الشاشة وجودة النوم وقدرة الطفل على التركيز.</p>
+            <div class="meta">4 دقائق</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">لغة وتعلم</span>
+            <h3>اللغة والتعلم</h3>
+            <p>تأثير الاستخدام المفرط على تطور اللغة والمهارات التعليمية.</p>
+            <div class="meta">6 دقائق</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">محتوى</span>
+            <h3>المحتوى غير المناسب</h3>
+            <p>كيف نحمي الأطفال من المحتوى الضار ونختار ما يناسب أعمارهم.</p>
+            <div class="meta">5 دقائق</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">إدمان</span>
+            <h3>إدمان الشاشات</h3>
+            <p>علامات الإدمان المبكرة وكيف نتعامل معها بوعي.</p>
+            <div class="meta">7 دقائق</div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800&auto=format&fit=crop" alt="">
+          <div class="in">
+            <span class="tag">بدائل</span>
+            <h3>بدائل عملية</h3>
+            <p>أنشطة وأفكار بديلة تقلل الاعتماد على الشاشات دون صراع.</p>
+            <div class="meta">4 دقائق</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="research">
+    <div class="wrap">
+      <div class="sh"><h2>أبحاث ودراسات</h2></div>
+      <div class="split">
+        <div class="grid">
+          <article class="card">
+            <div class="in">
+              <span class="tag">ملخص</span>
+              <h3>ملخصات الدراسات الحديثة بلغة مبسطة</h3>
+              <p>نترجم نتائج الأبحاث العالمية إلى لغة واضحة يفهمها الآباء والمهتمون.</p>
+              <div class="meta">6 دقائق</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="in">
+              <span class="tag">نقدي</span>
+              <h3>القراءة النقدية</h3>
+              <p>كيف نقرأ الدراسة بشكل صحيح ونميز بين النتائج القوية والضعيفة.</p>
+              <div class="meta">5 دقائق</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="in">
+              <span class="tag">علمي</span>
+              <h3>الارتباط والسببية</h3>
+              <p>التفريق بين أن شيئين يحدثان معاً وأن أحدهما يسبب الآخر.</p>
+              <div class="meta">4 دقائق</div>
+            </div>
+          </article>
+        </div>
+        <aside class="box">
+          <h3>الأكثر قراءة</h3>
+          <ol class="mr">
+            <li><a href="#screens">أضرار الشاشات قبل النوم</a></li>
+            <li><a href="#family">كيف تضع قواعد وقت الشاشة</a></li>
+            <li><a href="#research">هل الشاشات تسبب تأخر النطق؟</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="family">
+    <div class="wrap">
+      <div class="sh"><h2>الأسرة والمجتمع</h2></div>
+      <div class="grid">
+        <article class="card"><div class="in"><span class="tag">تربية</span><h3>التربية الرقمية</h3><p>أساليب عملية لمساعدة الطفل على استخدام التكنولوجيا بوعي.</p><div class="meta">5 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">اتفاقية</span><h3>اتفاقيات وقت الشاشة</h3><p>كيف تضع قواعد واضحة ومتفق عليها داخل الأسرة.</p><div class="meta">4 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">علاقة</span><h3>العلاقة بين الوالدين والطفل</h3><p>دور الحوار والمتابعة الإيجابية في تقليل الصراع حول الشاشات.</p><div class="meta">6 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">مجتمع</span><h3>المدرسة والمجتمع</h3><p>دور المؤسسات التعليمية والمجتمعية في دعم الاستخدام الصحي.</p><div class="meta">5 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">صحة</span><h3>الصحة النفسية للأطفال</h3><p>كيف نحمي التوازن النفسي للطفل في بيئة رقمية مكثفة.</p><div class="meta">7 دقائق</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stories">
+    <div class="wrap">
+      <div class="sh"><h2>قصص وتحقيقات</h2></div>
+      <div class="grid">
+        <article class="card"><div class="in"><span class="tag">تجربة</span><h3>تجارب واقعية</h3><p>قصص من أسر واجهت تحديات الشاشات وكيف تعاملت معها.</p><div class="meta">6 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">تحقيق</span><h3>تحقيقات اجتماعية</h3><p>رصد لظواهر مرتبطة بالاستخدام الرقمي في المدارس والمجتمعات.</p><div class="meta">8 دقائق</div></div></article>
+        <article class="card"><div class="in"><span class="tag">مقابلة</span><h3>مقابلات مع المختصين</h3><p>حوارات مع أخصائيين وباحثين مع الالتزام بحماية خصوصية الأطفال.</p><div class="meta">7 دقائق</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="resources">
+    <div class="wrap">
+      <div class="sh"><h2>مصادر وأدوات</h2></div>
+      <div class="grid">
+        <article class="card"><div class="in"><span class="tag">دليل</span><h3>أدلة عملية للآباء</h3><p>خطوات واضحة يمكن تطبيقها فوراً داخل المنزل.</p><a class="btn" href="#">تحميل الدليل</a></div></article>
+        <article class="card"><div class="in"><span class="tag">قائمة</span><h3>قوائم تحقق</h3><p>قوائم جاهزة لمراقبة العادات الرقمية وتقييمها.</p><a class="btn" href="#">عرض القائمة</a></div></article>
+        <article class="card"><div class="in"><span class="tag">نموذج</span><h3>نماذج اتفاقية وقت الشاشة</h3><p>نماذج قابلة للطباعة والتعديل حسب عمر الطفل.</p><a class="btn" href="#">تحميل النموذج</a></div></article>
+        <article class="card"><div class="in"><span class="tag">روابط</span><h3>روابط أبحاث موثوقة</h3><p>مصادر علمية يمكن الرجوع إليها لمزيد من العمق.</p><a class="btn" href="#">عرض الروابط</a></div></article>
+        <article class="card"><div class="in"><span class="tag">قاموس</span><h3>قاموس مصطلحات</h3><p>شرح مبسط للمصطلحات الشائعة في مجال الشاشات والطفولة.</p><a class="btn" href="#">فتح القاموس</a></div></article>
+        <article class="card"><div class="in"><span class="tag">بصري</span><h3>ملخصات بصرية</h3><p>إنفوجرافيك وملخصات سريعة سهلة المشاركة.</p><a class="btn" href="#">عرض الملخصات</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sh"><h2>من نحن</h2></div>
+      <p class="dek">الهاوية منصة معرفية متخصصة في دراسة تأثير الشاشات على الطفولة. نقدم محتوى موثوقاً ومبسطاً يساعد الأسر والمهتمين على فهم التحديات الرقمية واتخاذ قرارات واعية.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="الهاوية">
+    <p>منصة معرفية متخصصة في تأثير الشاشات على الطفولة.</p>
+    <p style="margin-top:10px">© 2026 الهاوية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav.main a');
+const topBtn = document.getElementById('topBtn');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+  topBtn.classList.toggle('show', window.scrollY > 300);
+});
+
+topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
